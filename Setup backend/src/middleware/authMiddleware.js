@@ -5,7 +5,7 @@ exports.protect = async (req, res, next)=>{
 
 try {
   
-  let token  = req.cookies.token;
+  let token  = req.cookies.accessToken;
 
 
   if(!token){
@@ -33,3 +33,16 @@ try {
 }
 
 }
+exports.autherize = (...roles)=>{
+  return (req,res,next)=>{
+
+    if(!roles.includes(req.user.role)){
+      return res.status(403).json({
+        message: "Forbidden"
+      })
+    }
+
+    next();
+
+  }
+} 
